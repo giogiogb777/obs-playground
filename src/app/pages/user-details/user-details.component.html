@@ -1,0 +1,26 @@
+<p>user-details works!</p>
+
+<div class="posts-container">
+    <ng-container *ngIf="(posts$ | async) as posts">
+        <ng-container *ngIf="$any(posts).length; else emptyTemplate">
+            <div class="post-card" *ngFor="let post of $any(posts)">
+                POST_WRAPPER
+                {{ post.title }}
+
+                <div class="comments" >
+                    <div class="comment" *ngFor="let comment of post.comments">
+                        {{ comment.text }}
+                    </div>
+                </div>
+            </div>
+
+
+        </ng-container>
+        
+        <ng-template #emptyTemplate>
+            <p>
+                No posts available
+            </p>
+        </ng-template>
+    </ng-container>
+</div>
